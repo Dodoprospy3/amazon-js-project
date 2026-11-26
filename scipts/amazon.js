@@ -1,4 +1,5 @@
-import {cart} from '../data/cart.js';
+// @ts-nocheck
+import {cart, addToCart} from '../data/cart.js';
 import {products} from '../data/products.js';
 
 let productsHTML = '';
@@ -64,55 +65,43 @@ products.forEach((product) => {
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
-document.querySelectorAll('.js-add-to-cart').forEach((button) => {
-    button.addEventListener('click', () => {
+function updateCartQuantity() {
+    let cartQuantity = 0;
 
-        //===START OF AI SLOP CODE===//
+    cart.forEach((cartItem) => {
+        cartQuantity += cartItem.quantity;
+    })
+
+    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+};
+
+function displayThatAddedThingy() {
+    //===START OF AI SLOP CODE===//
 
         // Step 1: Find the product container that owns this button
-        // closest() walks up the DOM tree until it finds an element
-        // with the class "product-container"
-        const productContainer = button.closest('.product-container');
+    // closest() walks up the DOM tree until it finds an element
+    // with the class "product-container"
+    const productContainer = button.closest('.product-container');
 
-        // Step 2: Inside that specific container, find the "added" message
-        const addedMessage = productContainer.querySelector('.added-thingy');
+    // Step 2: Inside that specific container, find the "added" message
+    const addedMessage = productContainer.querySelector('.added-thingy');
 
-        // Step 3: Make it visible
-        addedMessage.style.opacity = '1';
+    // Step 3: Make it visible
+    addedMessage.style.opacity = '1';
 
-        setTimeout(() => {
-            addedMessage.style.opacity = '0';
-        }, 1300);
+    setTimeout(() => {
+        addedMessage.style.opacity = '0';
+    }, 1300);
 
-        //===END OF AI SLOP CODE===//
+    //===END OF AI SLOP CODE===//
+};
 
+document.querySelectorAll('.js-add-to-cart').forEach((button) => {
+    button.addEventListener('click', () => {
         const productId = button.dataset.productId;
-
-        let matchingItem;
-
-        cart.forEach((item) => {
-            if (productId === item.productId) {
-                matchingItem = item;
-            }
-        })
-
-        if (matchingItem) {
-            matchingItem.quantity += 1;
-        } else {
-            cart.push({
-                productId: productId,
-                quantity: 1
-            })
-        }
-
-        let cartQuantity = 0;
-
-        cart.forEach((item) => {
-            cartQuantity += item.quantity;
-        })
-
-        document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
-    })
+        addToCart(productId);
+        updateCartQuantity();
+    });
 });
 
 
