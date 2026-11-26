@@ -1,3 +1,6 @@
+// @ts-nocheck
+import {cart} from '../data/cart.js';
+
 let productsHTML = '';
 
 products.forEach((product) => {
@@ -41,6 +44,10 @@ products.forEach((product) => {
 
             <div class="product-spacer"></div>
 
+            <div class="added-thingy">
+                &check; Added
+            </div>
+
             <div class="added-to-cart">
                 <img src="images/icons/checkmark.png">
                 Added
@@ -54,15 +61,33 @@ products.forEach((product) => {
     `;
 });
 
-document.querySelector('.js-cart-quantity').innerHTML = 0;
-
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
 document.querySelectorAll('.js-add-to-cart').forEach((button) => {
     button.addEventListener('click', () => {
+
+        //===START OF AI SLOP CODE===//
+
+        // Step 1: Find the product container that owns this button
+        // closest() walks up the DOM tree until it finds an element
+        // with the class "product-container"
+        const productContainer = button.closest('.product-container');
+
+        // Step 2: Inside that specific container, find the "added" message
+        const addedMessage = productContainer.querySelector('.added-thingy');
+
+        // Step 3: Make it visible
+        addedMessage.style.opacity = '1';
+
+        setTimeout(() => {
+            addedMessage.style.opacity = '0';
+        }, 1300);
+
+        //===END OF AI SLOP CODE===//
+
         const productId = button.dataset.productId;
-        
+
         let matchingItem;
 
         cart.forEach((item) => {
@@ -87,9 +112,6 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
         })
 
         document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
-
-        console.log(cartQuantity);
-        console.log(cart);
     })
 });
 
